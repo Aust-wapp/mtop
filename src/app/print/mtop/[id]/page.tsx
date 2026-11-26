@@ -61,7 +61,7 @@ export default async function PrintMtopCardPage({
         title="Franchise Card"
         subject={data.mtopNumber}
         actions={<DownloadPdfButton filename={`MTOP-${data.mtopNumber || id}`} applicationId={id} />}
-        hint="Print on 8.5 × 13 in (long bond) at 100% scale, background graphics on."
+        hint="Print on 8.5 × 13 in (long bond) at 100% scale, margins none, headers and footers off, background graphics on. For a single-page file, use Download PDF."
       />
       <div className="card-stage">
         <FranchiseCard data={data} />
