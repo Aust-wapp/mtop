@@ -346,6 +346,39 @@
     break-inside: avoid;
   }
 
+  /* A franchise card occupies exactly one folio sheet. Reset the root's
+     screen-only height and flex layout so it cannot create another page. */
+  html:has(.mtop-card),
+  body:has(.mtop-card) {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    display: block;
+  }
+
+  .print-card-page:has(.mtop-card) {
+    page: mtop-long-bond;
+    display: block;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .card-stage:has(.mtop-card) {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mtop-card {
+    box-sizing: border-box;
+    margin: 0;
+    break-after: auto;
+  }
+
   /* Block, not flex: Chrome does not reliably break a flex item across
      pages, and each sheet of the set has to land on its own. */
   .slip-stage {
